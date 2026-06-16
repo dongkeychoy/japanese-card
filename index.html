@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>초등학교 필수 일본어 단어장</title>
+    <style>
+        :root {
+            --bg-color: #f0f4f8;
+            --card-front: #ffffff;
+            --card-back: #eef2ff;
+            --text-main: #2d3748;
+            --text-sub: #718096;
+            --accent: #4f46e5;
+            --accent-light: #e0e7ff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 420px;
+            margin-bottom: 24px;
+            text-align: center;
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .header h1 {
+            font-size: 1.35rem;
+            color: var(--text-main);
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .header p {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            margin: 6px 0 0 0;
+            font-weight: 500;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* 플래시 카드 구조 및 애니메이션 */
+        .card {
+            perspective: 1000px;
+            height: 140px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+            border-radius: 16px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        /* 터치 및 마우스 호버 시 살짝 떠오르는 부드러운 모션 */
+        .card:active .card-inner {
+            transform: scale(0.98);
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            border: 2px solid var(--border-color);
+        }
+
+        /* 카드 앞면 스타일 */
+        .card-front {
+            background-color: var(--card-front);
+            padding: 16px;
+            align-items: center;
+            transition: border-color 0.2s;
+        }
+
+        .card:hover .card-front {
+            border-color: var(--accent);
+        }
+
+        .visual-box {
+            width: 60px;
+            height: 60px;
+            background-color: #f8fafc;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 2px dashed #cbd5e1;
+            transition: background-color 0.2s;
+        }
+
+        .card:hover .visual-box {
+            background-color: var(--accent-light);
+            border-color: var(--accent);
+        }
+
+        .visual-box .num {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .speaker-btn {
+            font-size: 0.7rem;
+            color: #475569;
+            margin-top: 3px;
+            background: #e2e8f0;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .info-box {
+            flex: 1;
+            padding-left: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: left;
+        }
+
+        .word-container {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 2px;
+        }
+
+        .word-jp {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.01em;
+        }
+
+        .word-kana-bracket {
+            font-size: 1.05rem;
+            color: var(--text-sub);
+            font-weight: 600;
+        }
+
+        .word-pronounce {
+            font-size: 1.1rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .word-romaji {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            font-family: monospace;
+        }
+
+        /* 카드 뒷면 스타일 */
+        .card-back {
+            background-color: var(--card-back);
+            transform: rotateY(180deg);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            border: 2px solid var(--accent);
+        }
+
+        .word-kr {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: -0.02em;
+        }
+
+        .hint-text {
+            position: absolute;
+            bottom: 10px;
+            right: 14px;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>🇯🇵 초등 필수 일본어 단어장</h1>
+        <p>카드를 터치하면 소리가 나고 한국어 뜻이 짜잔! 나타나요</p>
+    </div>
+    
+    <div class="container">
+        <!-- 1. 학교 -->
+        <div class="card" onclick="handleCardClick(this, '学校')">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="visual-box">
+                        <span class="num">01</span>
+                        <span class="speaker-btn">소리</span>
+                    </div>
+                    <div class="info-box">
+                        <div class="word-container">
+                            <span class="word-jp">学校</span>
+                            <span class="word-kana-bracket">(がっこう)</span>
+                        </div>
+                        <div class="word-pronounce">[각코-]</div>
+                        <div class="word-romaji">gakkou</div>
+                    </div>
+                    <div class="hint-text">터치</div>
+                </div>
+                <div class="card-back">
+                    <div class="word-kr">학교</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 초등학교 -->
+        <div class="card" onclick="handleCardClick(this, '小学校')">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="visual-box">
+                        <span class="num">02</span>
+                        <span class="speaker-btn">소리</span>
+                    </div>
+                    <div class="info-box">
+                        <div class="word-container">
+                            <span class="word-jp">小学校</span>
+                            <span class="word-kana-bracket">(しょうがっこう)</span>
+                        </div>
+                        <div class="word-pronounce">[쇼-각코-]</div>
+                        <div class="word-romaji">shougakkou</div>
+                    </div>
+                    <div class="hint-text">터치</div>
+                </div>
+                <div class="card-back">
+                    <div class="word-kr">초등학교</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 학생 -->
+        <div class="card" onclick="handleCardClick(this, '学生')">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="visual-box">
+                        <span class="num">03</span>
+                        <span class="speaker-btn">소리</span>
+                    </div>
+                    <div class="info-box">
+                        <div class="word-container">
+                            <span class="word-jp">学生</span>
+                            <span class="word-kana-bracket">(がくせい)</span>
+                        </div>
+                        <div class="word-pronounce">[가쿠세-]</div>
+                        <div class="word-romaji">gakusei</div>
+                    </div>
+                    <div class="hint-text">터치</div>
+                </div>
+                <div class="card-back">
+                    <div class="word-kr">학생</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 선생님 -->
+        <div class="card" onclick="handleCardClick(this, '先生')">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="visual-box">
+                        <span class="num">04</span>
+                        <span class="speaker-btn">소리</span>
+                    </div>
+                    <div class="info-box">
+                        <div class="word-container">
+                            <span class="word-jp">先生</span>
+                            <span class="word-kana-bracket">(せんせい)</span>
+                        </div>
+                        <div class="word-pronounce">[센세-]</div>
+                        <div class="word-romaji">sensei</div>
+                    </div>
+                    <div class="hint-text">터치</div>
+                </div>
+                <div class="card-back">
+                    <div class="word-kr">선생님</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. 숙제 -->
+        <div class="card" onclick="handleCardClick(this, '宿題')">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="visual-box">
+                        <span class="num">05</span>
+                        <span class="speaker-btn">소리</span>
+                    </div>
+                    <div class="info-box">
+                        <div class="word-container">
+                            <span class="word-jp">宿題</span>
+                            <span class="word-kana-bracket">(しゅくだい)</span>
+                        </div>
+                        <div class="word-pronounce">[슈쿠다이]</div>
+                        <div class="word-romaji">shukudai</div>
+                    </div>
+                    <div class="hint-text">터치</div>
+                </div>
+                <div class="card-back">
+                    <div class="word-kr">숙제</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. 수업 -->
+        <div class="card" onclick="handleCardClick(this, '授業')">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="visual-box">
+                        <span class="num">06</span>
+                        <span class="speaker-btn">소리</span>
+                    </div>
+                    <div class="info-box">
+                        <div class="word-container">
+                            <span class="word-jp">授業</span>
+                            <span class="word-kana-bracket">(じゅぎょう)</span>
+                        </div>
+                        <div class="word-pronounce">[쥬교-]</div>
+                        <div class="word-romaji">jugyou</div>
+                    </div>
+                    <div class="hint-text">터치</div>
+                </div>
+                <div class="card-back">
+                    <div class="word-kr">수업</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. 쉬는시간 -->
+        <div class="card" onclick="handleCardClick(this, '休み時間')">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="visual-box">
+                        <span class="num">07</span>
+                        <span class="speaker-btn">소리</span>
+                    </div>
+                    <div class="info-box">
+                        <div class="word-container">
+                            <span class="word-jp">休み時間</span>
+                            <span class="word-kana-bracket">(やすみじかん)</span>
+                        </div>
+                        <div class="word-pronounce">[야스미지칸]</div>
+                        <div class="word-romaji">yasumijikan</div>
+                    </div>
+                    <div class="hint-text">터치</div>
+                </div>
+                <div class="card-back">
+                    <div class="word-kr">쉬는 시간</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. 점심시간 -->
+        <div class="card" onclick="handleCardClick(this, '昼休み')">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="visual-box">
+                        <span class="num">08</span>
+                        <span class="speaker-btn">소리</span>
+                    </div>
+                    <div class="info-box">
+                        <div class="word-container">
+                            <span class="word-jp">昼休み</span>
+                            <span class="word-kana-bracket">(ひるやすみ)</span>
+                        </div>
+                        <div class="word-pronounce">[히루야스미]</div>
+                        <div class="word-romaji">hiruyasumi</div>
+                    </div>
+                    <div class="hint-text">터치</div>
+                </div>
+                <div class="card-back">
+                    <div class="word-kr">점심 시간</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. 급식 -->
+        <div class="card" onclick="handleCardClick(this, '給食')">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="visual-box">
+                        <span class="num">09</span>
+                        <span class="speaker-btn">소리</span>
+                    </div>
+                    <div class="info-box">
+                        <div class="word-container">
+                            <span class="word-jp">給食</span>
+                            <span class="word-kana-bracket">(きゅうしょく)</span>
+                        </div>
+                        <div class="word-pronounce">[큐-쇼쿠]</div>
+                        <div class="word-romaji">kyuushoku</div>
+                    </div>
+                    <div class="hint-text">터치</div>
+                </div>
+                <div class="card-back">
+                    <div class="word-kr">급식</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. 운동장 -->
+        <div class="card" onclick="handleCardClick(this, '校庭')">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="visual-box">
+                        <span class="num">10</span>
+                        <span class="speaker-btn">소리</span>
+                    </div>
+                    <div class="info-box">
+                        <div class="word-container">
+                            <span class="word-jp">校庭</span>
+                            <span class="word-kana-bracket">(こうてい)</span>
+                        </div>
+                        <div class="word-pronounce">[코-테-]</div>
+                        <div class="word-romaji">koutei</div>
+                    </div>
+                    <div class="hint-text">터치</div>
+                </div>
+                <div class="card-back">
+                    <div class="word-kr">운동장</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleCardClick(card, text) {
+            card.classList.toggle('flipped');
+            
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ja-JP';
+                utterance.rate = 0.85; // 어린이가 인지하기 좋은 차분한 속도
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+    </script>
+</body>
+</html>
