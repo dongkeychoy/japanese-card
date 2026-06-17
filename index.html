@@ -3,394 +3,305 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>초등학교 필수 일본어 단어장</title>
+    <title>일본어 단어장</title>
     <style>
-        :root {
-            --bg-color: #f0f4f8;
-            --card-front: #ffffff;
-            --card-back: #eef2ff;
-            --text-main: #2d3748;
-            --text-sub: #718096;
-            --accent: #4f46e5;
-            --accent-light: #e0e7ff;
-            --border-color: #e2e8f0;
-        }
-
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
+            user-select: none;
         }
 
         body {
+            margin: 0;
+            padding: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-color);
-            margin: 0;
-            padding: 24px 16px;
+            background-color: #ffffff;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: space-between;
+            height: 100vh;
+            padding: 40px 24px;
+            overflow: hidden;
         }
 
-        .header {
-            width: 100%;
-            max-width: 420px;
-            margin-bottom: 24px;
-            text-align: center;
-            background: #ffffff;
-            padding: 16px;
-            border-radius: 16px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            border-bottom: 4px solid var(--accent);
-        }
-
-        .header h1 {
-            font-size: 1.35rem;
-            color: var(--text-main);
-            margin: 0;
-            font-weight: 800;
-            letter-spacing: -0.03em;
-        }
-
-        .header p {
-            font-size: 0.85rem;
-            color: var(--text-sub);
-            margin: 6px 0 0 0;
+        /* 상단 페이지 번호 (현재번호 / 총개수) */
+        .page-indicator {
+            font-size: 2.2rem;
             font-weight: 500;
+            color: #222222;
+            letter-spacing: 0.05em;
         }
 
-        .container {
+        /* 중앙 이미지 박스 영역 (보내주신 라운드 처리 반영) */
+        .image-container {
             width: 100%;
-            max-width: 420px;
+            max-width: 360px;
+            aspect-ratio: 1.15 / 1;
+            background-color: #dddddd;
+            border-radius: 40px;
+            overflow: hidden;
             display: flex;
-            flex-direction: column;
-            gap: 14px;
+            justify-content: center;
+            align-items: center;
         }
 
-        .card {
-            perspective: 1000px;
-            height: 140px;
-            cursor: pointer;
-        }
-
-        .card-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            text-align: center;
-            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-            transform-style: preserve-3d;
-            border-radius: 16px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
-        }
-
-        .card:active .card-inner {
-            transform: scale(0.98);
-        }
-
-        .card.flipped .card-inner {
-            transform: rotateY(180deg);
-        }
-
-        .card-front, .card-back {
-            position: absolute;
+        .image-container img {
             width: 100%;
             height: 100%;
-            backface-visibility: hidden;
-            border-radius: 16px;
-            display: flex;
-            border: 2px solid var(--border-color);
+            object-fit: cover;
         }
 
-        .card-front {
-            background-color: var(--card-front);
-            padding: 16px;
-            align-items: center;
-            transition: border-color 0.2s;
-        }
-
-        .card:hover .card-front {
-            border-color: var(--accent);
-        }
-
-        .visual-box {
-            width: 60px;
-            height: 60px;
-            background-color: #f8fafc;
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            border: 2px dashed #cbd5e1;
-        }
-
-        .visual-box .num {
-            font-size: 0.95rem;
-            font-weight: 800;
-            color: var(--accent);
-        }
-
-        .speaker-btn {
-            font-size: 0.7rem;
-            color: #475569;
-            margin-top: 3px;
-            background: #e2e8f0;
-            padding: 2px 6px;
-            border-radius: 6px;
-            font-weight: 700;
-        }
-
-        .info-box {
-            flex: 1;
-            padding-left: 16px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            text-align: left;
-        }
-
-        .word-container {
-            display: flex;
-            align-items: baseline;
-            gap: 6px;
-            margin-bottom: 2px;
-        }
-
-        .word-jp {
-            font-size: 1.6rem;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .word-kana-bracket {
-            font-size: 1.05rem;
-            color: var(--text-sub);
-            font-weight: 600;
-        }
-
-        .word-pronounce {
-            font-size: 1.1rem;
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .word-romaji {
-            font-size: 0.75rem;
-            color: #94a3b8;
-            font-family: monospace;
-        }
-
-        .card-back {
-            background-color: var(--card-back);
-            transform: rotateY(180deg);
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            border: 2px solid var(--accent);
-        }
-
-        .word-kr {
-            font-size: 1.65rem;
-            font-weight: 800;
-            color: var(--accent);
-        }
-
-        .hint-text {
-            position: absolute;
-            bottom: 10px;
-            right: 14px;
-            font-size: 0.7rem;
-            color: #94a3b8;
+        .image-placeholder {
+            font-size: 1.8rem;
+            color: #555555;
             font-weight: bold;
+        }
+
+        /* 텍스트 및 버튼 컨텐츠 영역 */
+        .content-area {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+        }
+
+        /* 동그란 듣기 버튼 */
+        .listen-btn {
+            width: 76px;
+            height: 76px;
+            background-color: #dddddd;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.4rem;
+            color: #222222;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            border: none;
+            outline: none;
+        }
+
+        .listen-btn:active {
+            background-color: #cccccc;
+            transform: scale(0.95);
+        }
+
+        /* TEXT(일본어 단어) */
+        .word-jp {
+            font-size: 2.4rem;
+            font-weight: bold;
+            color: #000000;
+            margin: 4px 0 0 0;
+        }
+
+        /* 한글발음 */
+        .word-pronounce {
+            font-size: 1.4rem;
+            color: #444444;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* 의미 */
+        .word-meaning {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #000000;
+            margin: 8px 0 0 0;
+            min-height: 3.5rem; /* 데이터 비어있을 때 공간 유지 */
+        }
+
+        /* 하단 네비게이션 바 (이전 / 퀴즈 / 다음) */
+        .nav-bar {
+            width: 100%;
+            max-width: 380px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            height: 64px;
+            background-color: #dddddd;
+            border: none;
+            border-radius: 32px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #222222;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-btn:active {
+            background-color: #cccccc;
+            transform: scale(0.96);
+        }
+
+        .loading-text {
+            font-size: 1.5rem;
+            color: #666666;
+            margin-top: 40vh;
         }
     </style>
 </head>
 <body>
 
-    <div class="header">
-        <h1>초등 필수 일본어 단어장</h1>
-        <p>카드를 터치하면 소리가 나고 한국어 뜻이 나타나요</p>
-    </div>
-    
-    <div class="container">
-        <!-- 1 -->
-        <div class="card" onclick="handleCardClick(this, '学校')">
-            <div class="card-inner">
-                <div class="card-front">
-                    <div class="visual-box"><span class="num">01</span><span class="speaker-btn">소리</span></div>
-                    <div class="info-box">
-                        <div class="word-container"><span class="word-jp">学校</span><span class="word-kana-bracket">(がっこう)</span></div>
-                        <div class="word-pronounce">[각코-]</div>
-                        <div class="word-romaji">gakkou</div>
-                    </div>
-                    <div class="hint-text">터치</div>
-                </div>
-                <div class="card-back"><div class="word-kr">학교</div></div>
-            </div>
+    <div id="appContainer" style="display: none; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: space-between;">
+        <!-- 상단 번호 표시 -->
+        <div class="page-indicator" id="pageIndicator">00/00</div>
+
+        <!-- 중앙 이미지 -->
+        <div class="image-container" id="imageContainer">
+            <div class="image-placeholder">그림</div>
         </div>
-        <!-- 2 -->
-        <div class="card" onclick="handleCardClick(this, '小学校')">
-            <div class="card-inner">
-                <div class="card-front">
-                    <div class="visual-box"><span class="num">02</span><span class="speaker-btn">소리</span></div>
-                    <div class="info-box">
-                        <div class="word-container"><span class="word-jp">小学校</span><span class="word-kana-bracket">(しょうがっこう)</span></div>
-                        <div class="word-pronounce">[쇼-각코-]</div>
-                        <div class="word-romaji">shougakkou</div>
-                    </div>
-                    <div class="hint-text">터치</div>
-                </div>
-                <div class="card-back"><div class="word-kr">초등학교</div></div>
-            </div>
+
+        <!-- 중앙 컨텐츠 및 듣기 -->
+        <div class="content-area">
+            <button class="listen-btn" onclick="playCurrentTts()">듣기</button>
+            <div class="word-jp" id="wordJp">TEXT</div>
+            <div class="word-pronounce" id="wordPronounce">한글발음</div>
+            <div class="word-meaning" id="wordMeaning">의미</div>
         </div>
-        <!-- 3 -->
-        <div class="card" onclick="handleCardClick(this, '学生')">
-            <div class="card-inner">
-                <div class="card-front">
-                    <div class="visual-box"><span class="num">03</span><span class="speaker-btn">소리</span></div>
-                    <div class="info-box">
-                        <div class="word-container"><span class="word-jp">学生</span><span class="word-kana-bracket">(がくせい)</span></div>
-                        <div class="word-pronounce">[가쿠세-]</div>
-                        <div class="word-romaji">gakusei</div>
-                    </div>
-                    <div class="hint-text">터치</div>
-                </div>
-                <div class="card-back"><div class="word-kr">학생</div></div>
-            </div>
-        </div>
-        <!-- 4 -->
-        <div class="card" onclick="handleCardClick(this, '先生')">
-            <div class="card-inner">
-                <div class="card-front">
-                    <div class="visual-box"><span class="num">04</span><span class="speaker-btn">소리</span></div>
-                    <div class="info-box">
-                        <div class="word-container"><span class="word-jp">先生</span><span class="word-kana-bracket">(せんせい)</span></div>
-                        <div class="word-pronounce">[센세-]</div>
-                        <div class="word-romaji">sensei</div>
-                    </div>
-                    <div class="hint-text">터치</div>
-                </div>
-                <div class="card-back"><div class="word-kr">선생님</div></div>
-            </div>
-        </div>
-        <!-- 5 -->
-        <div class="card" onclick="handleCardClick(this, '宿題')">
-            <div class="card-inner">
-                <div class="card-front">
-                    <div class="visual-box"><span class="num">05</span><span class="speaker-btn">소리</span></div>
-                    <div class="info-box">
-                        <div class="word-container"><span class="word-jp">宿題</span><span class="word-kana-bracket">(しゅくだい)</span></div>
-                        <div class="word-pronounce">[슈쿠다이]</div>
-                        <div class="word-romaji">shukudai</div>
-                    </div>
-                    <div class="hint-text">터치</div>
-                </div>
-                <div class="card-back"><div class="word-kr">숙제</div></div>
-            </div>
-        </div>
-        <!-- 6 -->
-        <div class="card" onclick="handleCardClick(this, '授業')">
-            <div class="card-inner">
-                <div class="card-front">
-                    <div class="visual-box"><span class="num">06</span><span class="speaker-btn">소리</span></div>
-                    <div class="info-box">
-                        <div class="word-container"><span class="word-jp">授業</span><span class="word-kana-bracket">(じゅぎょう)</span></div>
-                        <div class="word-pronounce">[쥬교-]</div>
-                        <div class="word-romaji">jugyou</div>
-                    </div>
-                    <div class="hint-text">터치</div>
-                </div>
-                <div class="card-back"><div class="word-kr">수업</div></div>
-            </div>
-        </div>
-        <!-- 7 -->
-        <div class="card" onclick="handleCardClick(this, '休み時間')">
-            <div class="card-inner">
-                <div class="card-front">
-                    <div class="visual-box"><span class="num">07</span><span class="speaker-btn">소리</span></div>
-                    <div class="info-box">
-                        <div class="word-container"><span class="word-jp">休み時間</span><span class="word-kana-bracket">(やすみじかん)</span></div>
-                        <div class="word-pronounce">[야스미지칸]</div>
-                        <div class="word-romaji">yasumijikan</div>
-                    </div>
-                    <div class="hint-text">터치</div>
-                </div>
-                <div class="card-back"><div class="word-kr">쉬는 시간</div></div>
-            </div>
-        </div>
-        <!-- 8 -->
-        <div class="card" onclick="handleCardClick(this, '昼休み')">
-            <div class="card-inner">
-                <div class="card-front">
-                    <div class="visual-box"><span class="num">08</span><span class="speaker-btn">소리</span></div>
-                    <div class="info-box">
-                        <div class="word-container"><span class="word-jp">昼休み</span><span class="word-kana-bracket">(ひるやすみ)</span></div>
-                        <div class="word-pronounce">[히루야스미]</div>
-                        <div class="word-romaji">hiruyasumi</div>
-                    </div>
-                    <div class="hint-text">터치</div>
-                </div>
-                <div class="card-back"><div class="word-kr">점심 시간</div></div>
-            </div>
-        </div>
-        <!-- 9 -->
-        <div class="card" onclick="handleCardClick(this, '給食')">
-            <div class="card-inner">
-                <div class="card-front">
-                    <div class="visual-box"><span class="num">09</span><span class="speaker-btn">소리</span></div>
-                    <div class="info-box">
-                        <div class="word-container"><span class="word-jp">給食</span><span class="word-kana-bracket">(きゅうしょく)</span></div>
-                        <div class="word-pronounce">[큐-쇼쿠]</div>
-                        <div class="word-romaji">kyuushoku</div>
-                    </div>
-                    <div class="hint-text">터치</div>
-                </div>
-                <div class="card-back"><div class="word-kr">급식</div></div>
-            </div>
-        </div>
-        <!-- 10 -->
-        <div class="card" onclick="handleCardClick(this, '校庭')">
-            <div class="card-inner">
-                <div class="card-front">
-                    <div class="visual-box"><span class="num">10</span><span class="speaker-btn">소리</span></div>
-                    <div class="info-box">
-                        <div class="word-container"><span class="word-jp">校庭</span><span class="word-kana-bracket">(こうてい)</span></div>
-                        <div class="word-pronounce">[코-테-]</div>
-                        <div class="word-romaji">koutei</div>
-                    </div>
-                    <div class="hint-text">터치</div>
-                </div>
-                <div class="card-back"><div class="word-kr">운동장</div></div>
-            </div>
+
+        <!-- 하단 네비게이션 -->
+        <div class="nav-bar">
+            <button class="nav-btn" onclick="prevCard()">이전</button>
+            <button class="nav-btn" onclick="goQuiz()">퀴즈</button>
+            <button class="nav-btn" onclick="nextCard()">다음</button>
         </div>
     </div>
+
+    <div id="loadingView" class="loading-text">단어장을 동기화 중입니다...</div>
 
     <script>
-        // 모바일 사운드 잠금 해제를 위한 초기화 변수
+        // ==========================================
+        // ⚙️ [CHOY 님 설정 영역] 구글 시트 CSV 주소를 여기에 넣어주세요!
+        // ==========================================
+        const SHEETS_CSV_URL = "여기에_구글시트_개시_주소를_넣으세요";
+
+        let wordList = [];
+        let currentIndex = 0;
         let isTtsInitialized = false;
 
-        function handleCardClick(card, text) {
-            card.classList.toggle('flipped');
-            
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel(); 
+        // 구글 시트 데이터 로드
+        async function fetchSheetData() {
+            try {
+                const response = await fetch(SHEETS_CSV_URL);
+                const data = await response.text();
+                
+                const rows = data.split('\n').slice(1); // 헤더 제외
+                wordList = [];
 
-                // [보안 우회] 사용자의 첫 터치 동작 시 빈 음성을 실행하여 모바일 사운드 락 해제
-                if (!isTtsInitialized) {
-                    const cryptoUtterance = new SpeechSynthesisUtterance('');
-                    window.speechSynthesis.speak(cryptoUtterance);
-                    isTtsInitialized = true;
+                rows.forEach((row) => {
+                    const columns = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+                    if (columns.length < 3 || !columns[0].trim()) return;
+
+                    wordList.push({
+                        jp: columns[0].replace(/"/g, '').trim(),      // 일본어 한자+히라가나 (예: 学校(がっこう))
+                        kr: columns[2].replace(/"/g, '').trim(),      // 한국어 뜻
+                        pro: columns[3] ? columns[3].replace(/"/g, '').trim() : '', // 한글 발음
+                        img: columns[5] ? columns[5].replace(/"/g, '').trim() : ''  // 이미지 URL
+                    });
+                });
+
+                if(wordList.length > 0) {
+                    document.getElementById('loadingView').style.display = 'none';
+                    document.getElementById('appContainer').style.display = 'flex';
+                    renderCard();
+                } else {
+                    document.getElementById('loadingView').innerText = '시트에 단어 데이터가 없습니다.';
                 }
-
-                // 실제 재생할 일본어 음성 설정
-                setTimeout(() => {
-                    const utterance = new SpeechSynthesisUtterance(text);
-                    utterance.lang = 'ja-JP';
-                    utterance.rate = 0.85; 
-                    window.speechSynthesis.speak(utterance);
-                }, 50); // 카드 뒤집히는 애니메이션 타이밍과 맞추기 위한 미세 지연
+            } catch (error) {
+                document.getElementById('loadingView').innerText = '데이터를 가져오지 못했습니다. 주소를 확인해 주세요.';
             }
         }
+
+        // 현재 인덱스의 카드 데이터 화면에 매핑
+        function renderCard() {
+            if (wordList.length === 0) return;
+            const currentWord = wordList[currentIndex];
+
+            // 1. 상단 번호 인디케이터 (요청 디자인 포맷 반영: 총개수/현재번호)
+            const currentNumStr = String(currentIndex + 1).padStart(2, '0');
+            const totalNumStr = String(wordList.length).padStart(2, '0');
+            document.getElementById('pageIndicator').innerText = `${totalNumStr}/${currentNumStr}`;
+
+            // 2. 이미지 바인딩
+            const imgContainer = document.getElementById('imageContainer');
+            if (currentWord.img) {
+                imgContainer.innerHTML = `<img src="${currentWord.img}" alt="${currentWord.kr}">`;
+            } else {
+                imgContainer.innerHTML = `<div class="image-placeholder">그림</div>`;
+            }
+
+            // 3. 텍스트 바인딩
+            document.getElementById('wordJp').innerText = currentWord.jp;
+            document.getElementById('wordPronounce').innerText = currentWord.pro ? `[${currentWord.pro}]` : '';
+            document.getElementById('wordMeaning').innerText = currentWord.kr;
+            
+            // 카드가 바뀌면 오디오 보안 해제 상태일 때 자동 소리 재생 (선택사항)
+            if (isTtsInitialized) {
+                playTts(currentWord.jp.split('(')[0]); // 괄호 앞의 한자/일어만 발음 추출
+            }
+        }
+
+        // 음성 재생 함수 (TTS)
+        function playCurrentTts() {
+            if (wordList.length === 0) return;
+            
+            // 최초 터치 시 웹 브라우저 사운드 잠금 해제
+            if (!isTtsInitialized) {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+                    isTtsInitialized = true;
+                }
+            }
+
+            const cleanText = wordList[currentIndex].jp.split('(')[0]; // 가독성용 괄호 제거 후 순수 일어만 발음
+            playTts(cleanText);
+        }
+
+        function playTts(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ja-JP';
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // 네비게이션 제어 기능
+        function prevCard() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCard();
+            }
+        }
+
+        function nextCard() {
+            if (currentIndex < wordList.length - 1) {
+                currentIndex++;
+                renderCard();
+            }
+        }
+
+        function goQuiz() {
+            alert("퀴즈 기능 준비 중입니다! 구글 시트 연동 단어장 레이아웃이 성공적으로 매핑되었습니다.");
+        }
+
+        // 페이지 구동 시작
+        window.onload = fetchSheetData;
     </script>
 </body>
 </html>
